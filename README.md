@@ -1,8 +1,7 @@
 # Simulasi Sistem Kendali Pintu Air Otomatis Berbasis ESP32 dan FreeRTOS
 
 Proyek Ujian Akhir Semester – Komputasi Tersebar  
-Muhammad Farid Azis  
-Magister Teknologi Informasi, Universitas Gadjah Mada
+Muhammad Farid Azis
 
 ## Gambaran sistem
 
@@ -155,6 +154,6 @@ Percobaan pengiriman paket 804 gagal (-1), sedangkan paket 810 berhasil diterima
 
 Nilai ketinggian air bersifat relatif dalam simulasi. Sudut servo adalah target perintah, bukan posisi terukur. Debit, curah hujan, dan kapasitas saluran hilir tidak dimodelkan. Serial Monitor dan dashboard dapat menerima sampel berbeda. Jika alamat IP laptop berubah, URL server pada program harus disesuaikan. Data riwayat server berada di RAM dan hilang ketika server dihentikan. Flask digunakan pada jaringan lokal untuk demonstrasi, bukan layanan produksi publik.
 
-## Catatan pengumpulan
+## Catatan penggunaan
 
-Kode program dan tampilan dashboard dipertahankan sebagaimana versi pengujian. Konfigurasi jaringan di dalam program perlu disesuaikan pada lingkungan lain. Jangan mengunggah konfigurasi Wi-Fi pribadi ke repositori publik. Virtual environment dan cache tidak disertakan; dependensi dibuat kembali menggunakan requirements.txt.
+Proyek ini telah diuji menggunakan ESP32 dan server Flask di jaringan lokal. Untuk mencoba proyek ini di perangkat lain, sesuaikan nama Wi-Fi, kata sandi, dan alamat IP laptop pada `program.ino`, lalu ikuti panduan instalasi di atas. Gunakan konfigurasi jaringan sendiri dan simpan kata sandi Wi-Fi secara pribadi.
