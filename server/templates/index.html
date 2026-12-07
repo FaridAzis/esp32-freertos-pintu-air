@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Monitoring{% endblock %}
+{% block page %}monitoring{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Monitoring Pintu Air</h1><p>Pantau kondisi air dan bukaan pintu secara berkala.</p></div><div class="updated"><span>Pembaruan terakhir</span><strong id="waktu">—</strong></div></div>
+<div class="notice" id="dataNotice" role="status">Belum ada data dari ESP32.</div>
+<div class="metrics">
+  <section class="card metric"><div class="metric-label">Ketinggian Air <span class="mini-icon"><svg viewBox="0 0 24 24"><path d="M12 3C9 8 5 12 5 16a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></svg></span></div><div class="value" id="persen">—</div><div class="track"><div id="bar"></div></div><p class="muted" id="angka">ADC — / 4095</p></section>
+  <section class="card metric"><div class="metric-label">Status Air <span class="mini-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span></div><div class="value status-value" id="status">—</div><p class="muted" id="rentang">Menunggu data</p></section>
+  <section class="card metric"><div class="metric-label">Bukaan Pintu Air <span class="mini-icon"><svg viewBox="0 0 24 24"><path d="M4 21V3h16v18M8 21V10h8v11M12 3v7"/></svg></span></div><div class="value" id="servo">—</div><p class="muted" id="servoDetail">Menunggu perintah</p></section>
+  <section class="card metric"><div class="metric-label">Rata-rata Ketinggian <span class="mini-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-6 4 3 6-8"/></svg></span></div><div class="value" id="rata">—</div><p class="muted" id="sampel">0 data diterima</p></section>
+</div>
+<div class="monitor-grid">
+<section class="card panel"><div class="panel-head"><div><h2>Simulasi Pintu Air</h2><p class="muted">Ketinggian dan bukaan relatif</p></div><span class="subtle" id="gateText">Menunggu data</span></div>
+<svg class="water" viewBox="0 0 520 230" role="img" aria-label="Simulasi tangki air dan bukaan pintu">
+<defs><linearGradient id="waterGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70d6db"/><stop offset="1" stop-color="#1699b0"/></linearGradient><clipPath id="tankClip"><rect x="62" y="24" width="270" height="168" rx="4"/></clipPath></defs>
+<rect x="62" y="24" width="270" height="168" rx="4" fill="#e9f2f5"/>
+<g clip-path="url(#tankClip)"><rect id="air" x="62" y="192" width="270" height="0" fill="url(#waterGradient)"/></g>
+<g stroke="#96b6c2" stroke-dasharray="4 5"><path d="M62 77.13H332 M62 134.56H332"/></g>
+<g class="svg-label" text-anchor="end"><text x="53" y="28">100%</text><text x="53" y="81">68,4%</text><text x="53" y="138">34,2%</text><text x="53" y="196">0%</text></g>
+<path d="M62 24V192H332" fill="none" stroke="#526f82" stroke-width="3" stroke-linecap="round"/>
+<path d="M332 192H502" stroke="#526f82" stroke-width="6" stroke-linecap="round"/>
+<path d="M340 192V62" id="gate" stroke="#123f52" stroke-width="10" stroke-linecap="round" visibility="hidden"/>
+<circle cx="340" cy="192" r="7" fill="#fff" stroke="#123f52" stroke-width="3"/>
+<text x="197" y="113" id="waterVisual" class="svg-value" text-anchor="middle">—</text><text x="422" y="37" class="svg-label" text-anchor="middle">Bukaan pintu</text><text x="422" y="65" id="angleVisual" class="svg-value" text-anchor="middle">—</text><text x="197" y="215" class="svg-label" text-anchor="middle">Ketinggian air</text><text x="422" y="215" class="svg-label" text-anchor="middle">Posisi target</text>
+</svg>
+<div class="rule-title">Aturan Kendali</div><div class="rules">
+<div class="rule normal" id="modeNORMAL"><span class="rule-name">Normal</span><strong>0%</strong><small>ADC 0–1399</small></div>
+<div class="rule waspada" id="modeWASPADA"><span class="rule-name">Waspada</span><strong>50%</strong><small>ADC 1400–2799</small></div>
+<div class="rule bahaya" id="modeBAHAYA"><span class="rule-name">Bahaya</span><strong>100%</strong><small>ADC 2800–4095</small></div>
+</div></section>
+<section class="card panel"><div class="panel-head"><div><h2>Grafik Ketinggian Air</h2><p class="muted">Maksimal 60 data terakhir</p></div><span class="subtle">%</span></div>
+<svg class="chart" viewBox="0 0 520 230" role="img" aria-label="Grafik riwayat ketinggian relatif air">
+<defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0e8992" stop-opacity=".22"/><stop offset="1" stop-color="#0e8992" stop-opacity=".02"/></linearGradient></defs>
+<rect x="54" y="24" width="448" height="168" rx="4" fill="#f4f8fa"/>
+<path d="M54 24H502 M54 66H502 M54 108H502 M54 150H502 M54 192H502" class="gridline"/><path d="M54 77.13H502 M54 134.56H502" class="threshold"/>
+<g text-anchor="end" class="svg-label"><text x="45" y="28">100%</text><text x="45" y="81">68,4%</text><text x="45" y="138">34,2%</text><text x="45" y="196">0%</text></g>
+<polygon id="area" fill="url(#chartGradient)"/><polyline id="grafik" fill="none" stroke="#087f88" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle id="titikAkhir" r="4" fill="#087f88" visibility="hidden"/>
+<text id="kosong" x="278" y="112" class="svg-label" text-anchor="middle">Menunggu data ESP32</text><text id="awal" x="54" y="215" class="svg-label">—</text><text id="akhir" x="502" y="215" class="svg-label" text-anchor="end">—</text>
+</svg>
+<div class="rule-title">Indikator LED <span class="muted" id="led">—</span></div><div class="leds">
+<div class="led-item"><span class="lamp hijau" id="lampHijau"></span><span>Hijau<small>Normal</small></span></div><div class="led-item"><span class="lamp kuning" id="lampKuning"></span><span>Kuning<small>Waspada</small></span></div><div class="led-item"><span class="lamp merah" id="lampMerah"></span><span>Merah<small>Bahaya</small></span></div>
+</div></section></div>
+<p class="footnote">Ketinggian air adalah skala relatif potensiometer. Bukaan pintu dan LED menampilkan perintah program, bukan hasil pengukuran fisik.</p>
+{% endblock %}

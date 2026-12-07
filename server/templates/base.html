@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Pintu Air</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='final-2queue') }}">
+<script defer src="{{ url_for('static', filename='js/dashboard.js', v='final-2queue') }}"></script>
+</head>
+<body data-page="{% block page %}{% endblock %}">
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar"><div class="shell top-inner">
+  <a class="brand" href="{{ url_for('index') }}"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C12 11 7 16 7 21a9 9 0 0 0 18 0c0-5-5-10-9-17Z"/><path d="M11 22c3-2 6 2 10 0"/></svg></span><span><strong>Pintu Air</strong><small>ESP32 · FreeRTOS</small></span></a>
+  <nav aria-label="Navigasi utama"><a href="{{ url_for('index') }}" {% if self.page() == 'monitoring' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Monitoring</a><a href="{{ url_for('komunikasi') }}" {% if self.page() == 'komunikasi' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Komunikasi Antartask</a></nav>
+  <div class="connection" id="koneksi" role="status"><span class="dot"></span><span id="koneksiTeks">Menunggu data</span></div>
+</div></header>
+<main class="shell main" id="main">
+{% block content %}{% endblock %}
+<footer><span>Komputasi Tersebar · Sistem Kendali Pintu Air Otomatis</span><span>ESP32 → HTTP → Flask</span></footer>
+</main>
+</body></html>
